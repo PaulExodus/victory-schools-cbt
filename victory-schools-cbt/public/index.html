@@ -1,0 +1,2249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victory Schools — Digital Technology CBT Portal</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            victory: {
+              navy: '#0F2544',
+              blue: '#1D4ED8',
+              crimson: '#C82333',
+              slate: '#475569',
+              gold: '#D97706'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom polished scrollbars & subtle transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION / BRANDING HEADER BAR                                  -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity: Victory Schools x LIFE Digital Academy -->
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Victory Schools Emblem SVG -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-victory-navy text-white flex items-center justify-center shadow-sm shrink-0 border border-slate-700">
+          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold text-victory-navy tracking-tight truncate">
+              Victory Schools
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              CBT Portal
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
+            In Partnership with <span class="text-victory-navy font-semibold">LIFE Digital Academy</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Header Controls: Active Exam Info OR Teacher Admin Access -->
+      <div id="headerRightDefault" class="flex items-center gap-2 sm:gap-3">
+        <!-- LIFE Digital Academy Partner Logo Badge -->
+        <div class="hidden sm:flex items-center gap-2 bg-slate-100/80 border border-slate-200/80 px-3 py-1.5 rounded-xl">
+          <!-- Custom SVG faithful to LIFE Digital Academy geometric emblem -->
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LIFE Digital Academy Logo">
+            <path d="M46 22C29.4315 22 16 35.4315 16 52C16 68.5685 29.4315 82 46 82C56.8 82 66.2 76.3 71.5 67.8" stroke="#4B5563" stroke-width="8" stroke-linecap="butt"/>
+            <path d="M33 14V62H64" stroke="#4B5563" stroke-width="9" stroke-linecap="square"/>
+            <rect x="44" y="34" width="32" height="8" fill="#D6362F"/>
+            <rect x="44" y="47" width="32" height="8" fill="#D6362F"/>
+            <path d="M62 55H76V63C76 68 72 71 66 71H53L58 62H62V55Z" fill="#0F2C59"/>
+            <path d="M64 20C79.5 23.5 91 37.3 91 54C91 70.7 79.5 84.5 64 88" stroke="#B91C1C" stroke-width="8" stroke-linecap="butt"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block text-[10px] font-bold tracking-wider text-victory-navy uppercase">LIFE Digital</span>
+            <span class="block text-[9px] font-semibold tracking-widest text-slate-500 uppercase">Academy</span>
+          </div>
+        </div>
+
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:text-victory-navy transition shadow-2xs cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Teacher / Admin</span>
+        </button>
+      </div>
+
+      <!-- Active Exam Header Status (Shown only while taking test) -->
+      <div id="headerRightExam" class="hidden flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:block text-right">
+          <p id="headerStudentName" class="text-sm font-bold text-slate-900 leading-tight">Student Name</p>
+          <p id="headerStudentClass" class="text-xs font-semibold text-blue-700">JSS 1</p>
+        </div>
+        <div id="timerBox" class="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-slate-900 text-white font-mono shadow-sm border border-slate-700">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="countdownDisplay" class="text-sm sm:text-base font-bold tracking-wider">20:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: STUDENT LOGIN & CLASS SELECTION SCREEN                      -->
+    <!-- =================================================================== -->
+    <section id="loginView" class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Academic Banner -->
+        <div class="bg-gradient-to-r from-victory-navy via-[#153461] to-blue-900 px-6 sm:px-8 py-7 text-white relative overflow-hidden">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide uppercase text-amber-300 mb-2">
+                Digital Technology Assessment
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Victory Schools — Digital Technology CBT Portal
+              </h2>
+              <p class="text-blue-100 text-sm sm:text-base mt-1.5 max-w-2xl">
+                Official Computer-Based Examination powered in partnership with <strong class="text-white">LIFE Digital Academy</strong>. Enter your student credentials below to begin.
+              </p>
+            </div>
+            <!-- Partner Logo Card -->
+            <div class="bg-white/95 text-slate-900 px-4 py-3 rounded-2xl shadow-md flex items-center gap-3 self-start md:self-center shrink-0">
+              <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M46 22C29.4315 22 16 35.4315 16 52C16 68.5685 29.4315 82 46 82C56.8 82 66.2 76.3 71.5 67.8" stroke="#4B5563" stroke-width="8"/>
+                <path d="M33 14V62H64" stroke="#4B5563" stroke-width="9" stroke-linecap="square"/>
+                <rect x="44" y="34" width="32" height="8" fill="#D6362F"/>
+                <rect x="44" y="47" width="32" height="8" fill="#D6362F"/>
+                <path d="M62 55H76V63C76 68 72 71 66 71H53L58 62H62V55Z" fill="#0F2C59"/>
+                <path d="M64 20C79.5 23.5 91 37.3 91 54C91 70.7 79.5 84.5 64 88" stroke="#B91C1C" stroke-width="8"/>
+              </svg>
+              <div>
+                <p class="text-xs font-extrabold text-victory-navy tracking-wide uppercase">LIFE DIGITAL</p>
+                <p class="text-[11px] font-bold text-victory-crimson tracking-widest uppercase">ACADEMY</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Candidate Login Form -->
+          <form id="loginForm" class="lg:col-span-7 space-y-5" novalidate>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Candidate Authentication</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ensure your full name matches your school register.</p>
+            </div>
+
+            <!-- Inline Error Alert -->
+            <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="loginErrorText">Please fill in all required fields.</span>
+            </div>
+
+            <!-- Student Full Name -->
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Student Full Name <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                required
+                placeholder="e.g., Adeyemi Chinedu Okafor"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition text-sm sm:text-base"
+              />
+            </div>
+
+            <!-- Admission / Exam ID (Optional) -->
+            <div>
+              <label for="examId" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Admission / Exam ID <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="examId"
+                name="examId"
+                placeholder="e.g., VS/2026/0148"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition text-sm sm:text-base font-mono"
+              />
+            </div>
+
+            <!-- Class Selector Dropdown (Exact 3 Options) -->
+            <div>
+              <label for="studentClass" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Select Class Level <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="studentClass"
+                name="studentClass"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition text-sm sm:text-base font-medium"
+              >
+                <option value="" disabled selected>-- Choose your class --</option>
+                <option value="JSS 1">JSS 1 (25 Multiple-Choice Questions — 4 points each = 100 Points)</option>
+                <option value="JSS 2–3">JSS 2–3 (40 Multiple-Choice Questions — 2.5 points each = 100 Points)</option>
+                <option value="SS 1–3">SS 1–3 (60 Multiple-Choice Questions — ~1.67 points each, auto-calculated to 100 Points)</option>
+              </select>
+            </div>
+
+            <!-- Dynamic Class Summary Badge -->
+            <div id="classSummaryCard" class="hidden p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-sm text-blue-950 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold" id="summaryClassTitle">JSS 1 Examination</p>
+                <p class="text-xs text-blue-800 mt-0.5" id="summaryClassDetails">25 Questions • 20 Minutes • Total: 100 Marks</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0" id="summaryTimeBadge">
+                20 MINS
+              </span>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-victory-navy hover:bg-blue-900 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Start Exam</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Right Column: Exam Rules & Instructions -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-victory-navy font-bold text-base mb-4">
+                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h4>Examination Rules & Guidelines</h4>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong class="text-slate-800">Strict Countdown Timer:</strong> JSS 1 gets <strong>20 mins</strong>, JSS 2–3 gets <strong>30 mins</strong>, and SS 1–3 gets <strong>40 mins</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong class="text-slate-800">Auto-Submit on Timeout:</strong> When the timer reaches <code>00:00</code>, your selected answers are submitted automatically.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong class="text-slate-800">Do Not Refresh or Close Tab:</strong> Refreshing the browser or switching tabs will trigger a security warning and may reset your session.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <span><strong class="text-slate-800">Randomized Questions:</strong> Question order is uniquely shuffled for every candidate session.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                  <span><strong class="text-slate-800">Instant Result & Sync:</strong> Your score out of 100 is graded immediately and transmitted to the school server.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+              <span>Server Status: <strong class="text-emerald-600">● Online (Vercel Edge)</strong></span>
+              <span>Max Score: <strong class="text-slate-800">100 Pts</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ACTIVE CBT EXAM INTERFACE                                   -->
+    <!-- =================================================================== -->
+    <section id="examView" class="hidden">
+      <!-- Mobile Student Info Banner -->
+      <div class="md:hidden bg-white rounded-xl p-3.5 mb-4 border border-slate-200 flex items-center justify-between shadow-2xs">
+        <div>
+          <p id="mobileStudentName" class="text-sm font-bold text-slate-900">Student Name</p>
+          <p id="mobileStudentClass" class="text-xs font-semibold text-blue-700">JSS 1</p>
+        </div>
+        <span id="mobileAnsweredCounter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+          0 / 25 Answered
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left / Main Column: Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-victory-navy text-white text-xs sm:text-sm font-bold">
+                Question 1 of 25
+              </span>
+              <span id="questionTopicBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                Digital Technology
+              </span>
+            </div>
+            <span id="questionPointsBadge" class="text-xs font-semibold text-slate-500">
+              4 Marks
+            </span>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="mb-6">
+            <h3 id="questionText" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed">
+              Loading question...
+            </h3>
+          </div>
+
+          <!-- Multiple Choice Radio Options (A, B, C, D) -->
+          <div id="optionsContainer" class="space-y-3" role="radiogroup" aria-labelledby="questionText">
+            <!-- Dynamically populated option cards -->
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button
+                id="prevBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Previous</span>
+              </button>
+
+              <button
+                id="nextBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-sm flex items-center gap-1.5 transition shadow-2xs cursor-pointer"
+              >
+                <span>Next</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              id="openSubmitModalBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer ml-auto"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Submit Exam</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right / Bottom Sidebar: Question Navigation Palette -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Question Palette</h4>
+            <span id="paletteProgressText" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+              0 / 25 Answered
+            </span>
+          </div>
+
+          <!-- Status Legend -->
+          <div class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-emerald-600 inline-block"></span>
+              <span>Answered</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-blue-600 ring-2 ring-blue-300 inline-block"></span>
+              <span>Current</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Unanswered</span>
+            </div>
+          </div>
+
+          <!-- Clickable Grid of Question Numbers -->
+          <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Dynamically generated numbered buttons -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: RESULT SUMMARY & SCRIPT REVIEW SCREEN                       -->
+    <!-- =================================================================== -->
+    <section id="resultView" class="hidden max-w-4xl mx-auto space-y-6">
+      <!-- Score Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-victory-navy text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span id="submissionReasonBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold mb-1.5">
+              Exam Submitted Successfully
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Examination Result Summary</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-0.5">
+              Victory Schools × LIFE Digital Academy
+            </p>
+          </div>
+          <div id="syncStatusBadge" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-blue-100 self-start sm:self-center">
+            Syncing to server...
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Candidate Details Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 mb-6 border-b border-slate-100 text-sm">
+            <div>
+              <p class="text-xs text-slate-500">Candidate Name</p>
+              <p id="resStudentName" class="font-bold text-slate-900 mt-0.5 truncate">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">Exam / Admission ID</p>
+              <p id="resExamId" class="font-mono font-semibold text-slate-800 mt-0.5">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">Class Level</p>
+              <p id="resStudentClass" class="font-bold text-blue-700 mt-0.5">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">Submitted At</p>
+              <p id="resTimestamp" class="font-medium text-slate-700 mt-0.5 text-xs">—</p>
+            </div>
+          </div>
+
+          <!-- Big Score Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Score</p>
+              <p class="text-3xl sm:text-4xl font-extrabold text-victory-navy mt-1">
+                <span id="resScore">0</span><span class="text-lg text-slate-400 font-bold"> / 100</span>
+              </p>
+              <p id="resRawCount" class="text-xs text-slate-500 mt-1">0 of 25 Correct</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Percentage</p>
+              <p id="resPercentage" class="text-3xl sm:text-4xl font-extrabold text-blue-700 mt-1">0%</p>
+              <p class="text-xs text-slate-500 mt-1">Normalized Scale</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Final Grade</p>
+              <p id="resGrade" class="text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-1">A</p>
+              <p id="resRemark" class="text-xs font-semibold text-slate-600 mt-1">Distinction</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              id="toggleBreakdownBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm transition cursor-pointer"
+            >
+              Show Question-by-Question Review
+            </button>
+
+            <button
+              id="returnHomeBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-victory-navy hover:bg-blue-900 text-white font-semibold text-sm transition cursor-pointer"
+            >
+              Start New Student Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Passed / Failed Breakdown (Collapsible) -->
+      <div id="breakdownContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-slate-900">Detailed Performance Breakdown</h3>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span id="passedPill" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">0 Passed</span>
+            <span id="failedPill" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800">0 Failed</span>
+          </div>
+        </div>
+        <div id="breakdownList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: TEACHER / ADMIN RESULTS & VERCEL DEPLOYMENT VIEW            -->
+    <!-- =================================================================== -->
+    <section id="adminView" class="hidden max-w-6xl mx-auto space-y-6">
+      <!-- Admin Passcode Gate -->
+      <div id="adminLockCard" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="w-12 h-12 rounded-2xl bg-victory-navy text-white flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">Teacher / Admin Portal</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Enter the Victory Schools staff passcode to view student scores, export CSV records, or inspect Vercel backend files.
+        </p>
+
+        <form id="adminAuthForm" class="mt-5 space-y-4">
+          <div>
+            <label for="adminPasscode" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Staff Passcode
+            </label>
+            <input
+              type="password"
+              id="adminPasscode"
+              placeholder="Enter passcode (e.g., VICTORY2026)"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 font-mono"
+            />
+            <p id="adminAuthError" class="hidden text-xs text-red-600 font-semibold mt-1.5">
+              Invalid teacher passcode. Hint: VICTORY2026
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              type="submit"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-victory-navy hover:bg-blue-900 text-white font-bold text-sm transition cursor-pointer"
+            >
+              Unlock Dashboard
+            </button>
+            <button
+              id="closeAdminLockBtn"
+              type="button"
+              class="py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer"
+            >
+              Back
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboard" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">Submitted Examination Records</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                All student submissions recorded on this workstation & synced to <code>/api/submit-exam</code>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="exportCsvBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-2xs transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export Results (.CSV)</span>
+              </button>
+
+              <button
+                id="clearRecordsBtn"
+                type="button"
+                class="px-3.5 py-2.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-semibold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Clear Local Cache
+              </button>
+
+              <button
+                id="exitAdminBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Exit Admin
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Results Table -->
+          <div class="mt-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500 bg-slate-50">
+                  <th class="py-3 px-4 rounded-tl-xl">#</th>
+                  <th class="py-3 px-4">Student Full Name</th>
+                  <th class="py-3 px-4">Exam ID</th>
+                  <th class="py-3 px-4">Class</th>
+                  <th class="py-3 px-4">Score (/100)</th>
+                  <th class="py-3 px-4">Percentage</th>
+                  <th class="py-3 px-4">Grade</th>
+                  <th class="py-3 px-4 rounded-tr-xl">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="adminRecordsBody" class="divide-y divide-slate-100">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Vercel Deployment Blueprint Reference Card -->
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              Vercel Full-Stack Serverless Architecture Ready
+            </h3>
+            <span class="text-xs font-mono text-slate-400">Node.js Serverless + Static Edge</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mb-4">
+            This portal automatically posts JSON payloads to <code>/api/submit-exam</code> upon completion. Use the structure below when deploying your repository to Vercel:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto">
+              <p class="text-amber-400 font-bold mb-2">// /vercel.json</p>
+<pre class="text-slate-300 leading-relaxed">{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ]
+}</pre>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto">
+              <p class="text-emerald-400 font-bold mb-2">// /api/submit-exam.js (Vercel Serverless Function)</p>
+<pre class="text-slate-300 leading-relaxed">export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
+  const { studentName, examId, studentClass, score, totalQuestions, percentage, timestamp } = req.body;
+  if (!studentName || !studentClass || typeof score !== 'number') {
+    return res.status(400).json({ error: 'Invalid exam payload' });
+  }
+  // Ready-to-uncomment Google Sheets Webhook or Vercel KV:
+  // await fetch(process.env.GOOGLE_SHEETS_WEBHOOK_URL, { method: 'POST', body: JSON.stringify(req.body) });
+  // await kv.lpush('victory_cbt_results', JSON.stringify(req.body));
+  console.log('[VICTORY CBT SUBMISSION]', req.body);
+  return res.status(200).json({ success: true, savedAt: new Date().toISOString() });
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION MODAL (NO NATIVE confirm() OR alert())            -->
+  <!-- ===================================================================== -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Confirm Final Submission?</h3>
+      <p id="modalSummaryText" class="text-sm text-slate-600 mt-1.5">
+        You have answered 20 out of 25 questions. Once submitted, you cannot return to change your answers.
+      </p>
+      <div id="modalUnansweredWarning" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+        Warning: You still have unanswered questions!
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          id="cancelSubmitBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition cursor-pointer"
+        >
+          Review Answers
+        </button>
+        <button
+          id="confirmSubmitBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+        >
+          Yes, Submit Exam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification Box -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>&copy; 2026 <strong>Victory Schools</strong>. All Rights Reserved.</p>
+      <p>Powered by <strong>LIFE Digital Academy</strong> • Digital Technology Curriculum</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CURRICULUM-ALIGNED QUESTION BANKS (125 QUESTIONS) -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CURRICULUM-ALIGNED QUESTION BANK
+     *    - JSS 1 Pool: 25 Questions (4 pts each = 100 pts, 20 mins)
+     *    - JSS 2–3 Pool: 40 Questions (2.5 pts each = 100 pts, 30 mins)
+     *    - SS 1–3 Pool: 60 Questions (~1.67 pts each = 100 pts, 40 mins)
+     * =========================================================================
+     */
+    const QUESTION_BANK = {
+      "JSS 1": [
+        {
+          topic: "Computer Fundamentals",
+          q: "The word 'computer' is derived from the Latin word 'computare', which literally means to:",
+          options: ["Draw and paint", "Calculate or count", "Browse the internet", "Type letters"],
+          answer: 1
+        },
+        {
+          topic: "IPO Cycle",
+          q: "What is the correct sequence of the basic computer operational cycle?",
+          options: ["Output → Process → Input", "Process → Input → Output", "Input → Process → Output", "Storage → Output → Input"],
+          answer: 2
+        },
+        {
+          topic: "Data vs. Information",
+          q: "Raw, unprocessed facts and figures entered into a computer are known as:",
+          options: ["Information", "Data", "Software", "Output"],
+          answer: 1
+        },
+        {
+          topic: "Data vs. Information",
+          q: "When raw test scores are organized, calculated, and printed on a student's report card, they become:",
+          options: ["Information", "Hardware", "Raw data", "A virus"],
+          answer: 0
+        },
+        {
+          topic: "Parts of Computer",
+          q: "Which of the following represents the four main physical parts of a standard desktop computer system?",
+          options: ["Monitor, System Unit, Keyboard, Mouse", "Scanner, Router, Flash Drive, Modem", "Windows, MS Word, Excel, Paint", "CPU, ALU, CU, RAM"],
+          answer: 0
+        },
+        {
+          topic: "Parts of Computer",
+          q: "Which component is referred to as the 'brain' of the computer where all processing takes place?",
+          options: ["Monitor", "Central Processing Unit (CPU)", "Keyboard", "Uninterruptible Power Supply (UPS)"],
+          answer: 1
+        },
+        {
+          topic: "Hardware (CPU)",
+          q: "Inside the CPU, which unit is responsible for performing addition, subtraction, and logical comparisons?",
+          options: ["Control Unit (CU)", "Arithmetic and Logic Unit (ALU)", "Visual Display Unit (VDU)", "Power Supply Unit (PSU)"],
+          answer: 1
+        },
+        {
+          topic: "Hardware (CPU)",
+          q: "Which part of the CPU directs and coordinates all operations of the computer like a traffic police officer?",
+          options: ["Control Unit (CU)", "Arithmetic and Logic Unit (ALU)", "Hard Disk Drive", "Motherboard Battery"],
+          answer: 0
+        },
+        {
+          topic: "Hardware (Input/Output)",
+          q: "Which of the following is strictly an INPUT device?",
+          options: ["Printer", "Speaker", "Scanner", "Projector"],
+          answer: 2
+        },
+        {
+          topic: "Hardware (Output)",
+          q: "Another technical name for the computer monitor is:",
+          options: ["Arithmetic Logic Unit (ALU)", "Visual Display Unit (VDU)", "Central Storage Device (CSD)", "Uninterruptible Power Supply (UPS)"],
+          answer: 1
+        },
+        {
+          topic: "Hardware (Power Protection)",
+          q: "What is the primary function of a UPS (Uninterruptible Power Supply) connected to a desktop computer?",
+          options: ["To increase internet download speed", "To provide temporary backup battery power during sudden power outages", "To print documents faster", "To cool down the keyboard"],
+          answer: 1
+        },
+        {
+          topic: "Computer Lab Safety",
+          q: "Which of the following is an essential safety rule in the Victory Schools Computer Laboratory?",
+          options: ["Bring water bottles and snacks near the keyboards", "Cover computers with dust covers after shutting down properly", "Pull out power cables directly without shutting down Windows", "Run and play around trailing electrical wires"],
+          answer: 1
+        },
+        {
+          topic: "Computer Lab Safety",
+          q: "Why are liquids such as water and soft drinks strictly prohibited inside the computer laboratory?",
+          options: ["They make the room too cold", "Spills can cause short circuits, electric shock, and permanent hardware damage", "Computers consume too much electricity near water", "They slow down typing speed"],
+          answer: 1
+        },
+        {
+          topic: "Information Transmission",
+          q: "Which of the following is an ANCIENT method of transmitting information in traditional African communities?",
+          options: ["Electronic Mail (Email)", "Town crying and talking drums", "GSM mobile phone calls", "Satellite television"],
+          answer: 1
+        },
+        {
+          topic: "Information Transmission",
+          q: "Sending coded puffs of fire smoke into the sky to alert distant villagers is an example of:",
+          options: ["Modern wireless networking", "Ancient information transmission (Smoke signals)", "Fiber-optic communication", "Cloud computing"],
+          answer: 1
+        },
+        {
+          topic: "Information Transmission",
+          q: "Which of these is a MODERN electronic means of transmitting information globally in seconds?",
+          options: ["Beating a metal gong", "Town crier", "Email and GSM networks", "Smoke signals"],
+          answer: 2
+        },
+        {
+          topic: "ICT in Nigeria",
+          q: "In Nigeria, what does the acronym ATM stand for in modern electronic banking?",
+          options: ["Automatic Transfer Money", "Automated Teller Machine", "Advanced Technical Module", "Authorized Transaction Method"],
+          answer: 1
+        },
+        {
+          topic: "ICT in Nigeria",
+          q: "Examinations like JAMB UTME and Victory Schools Digital Assessment use CBT, which stands for:",
+          options: ["Computer-Based Testing", "Central Broadcasting Technology", "Calculated Basic Typing", "Computerized Business Training"],
+          answer: 0
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "What are the eight 'Home Row' keys where your fingers rest lightly before and after typing?",
+          options: ["Q W E R and U I O P", "A S D F and J K L ;", "Z X C V and M , . /", "1 2 3 4 and 7 8 9 0"],
+          answer: 1
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "Which fingers should be used to press the Spacebar during proper touch typing?",
+          options: ["Left and Right Index fingers", "Left and Right Pinky fingers", "Both Thumbs (usually the dominant thumb)", "Left Middle finger"],
+          answer: 2
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "In standard touch typing, which finger is assigned to press Q, A, Z, Tab, and Caps Lock?",
+          options: ["Left Index Finger", "Left Pinky (Little) Finger", "Right Ring Finger", "Left Middle Finger"],
+          answer: 1
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "Which keys are operated by the Left Index Finger?",
+          options: ["R, F, V, T, G, B", "Y, H, N, U, J, M", "W, S, X", "O, L, ."],
+          answer: 0
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "Which group of keys belongs to the Right Index Finger?",
+          options: ["Q, A, Z", "Y, H, N, U, J, M", "E, D, C", "P, Enter, Backspace"],
+          answer: 1
+        },
+        {
+          topic: "Touch Typing Basics",
+          q: "Which finger is responsible for pressing the P, Enter, and Backspace keys?",
+          options: ["Right Index Finger", "Right Middle Finger", "Right Pinky (Little) Finger", "Left Pinky Finger"],
+          answer: 2
+        },
+        {
+          topic: "Touch Typing Posture",
+          q: "Which of the following describes proper ergonomic sitting posture when using a computer?",
+          options: ["Slouching forward with wrists resting heavily on sharp desk edges", "Sitting upright with back supported, feet flat on the floor, and eyes level with the top of the monitor", "Lying down on the chair with keyboard on the lap", "Leaning sideways with crossed legs"],
+          answer: 1
+        }
+      ],
+
+      "JSS 2–3": [
+        {
+          topic: "Software Classification",
+          q: "Computer software is broadly divided into two main categories:",
+          options: ["Input Software and Output Software", "System Software and Application Software", "Hard Software and Soft Software", "Mouse Software and Keyboard Software"],
+          answer: 1
+        },
+        {
+          topic: "System Software",
+          q: "Which of the following is an Operating System (System Software) that manages computer hardware and software resources?",
+          options: ["Microsoft Word", "Windows OS", "CorelDRAW", "Canva"],
+          answer: 1
+        },
+        {
+          topic: "Operating Systems",
+          q: "Which operating system is developed exclusively by Apple for MacBook and iMac computers?",
+          options: ["Linux", "macOS", "Android OS", "Windows 11"],
+          answer: 1
+        },
+        {
+          topic: "Operating Systems",
+          q: "Which open-source operating system is widely used on servers, supercomputers, and developer workstations?",
+          options: ["Linux", "iOS", "MS Access", "FlipaClip"],
+          answer: 0
+        },
+        {
+          topic: "Mobile Operating Systems",
+          q: "Android OS (AOS) and iOS are examples of operating systems designed primarily for:",
+          options: ["Mainframe computers", "Smartphones and tablets", "Dot-matrix printers", "Barcode scanners"],
+          answer: 1
+        },
+        {
+          topic: "Application Software",
+          q: "Software designed to help users perform specific tasks like typing letters, editing photos, or calculating budgets is called:",
+          options: ["Application Software", "BIOS Firmware", "Device Driver", "Operating Kernel"],
+          answer: 0
+        },
+        {
+          topic: "Word Processors",
+          q: "Which group consists strictly of Word Processing software?",
+          options: ["MS Excel, Google Sheets, MySQL", "MS Word, Google Docs, WPS Office Writer", "Blender, Scratch, Construct 3", "CapCut, Photoshop, MS Paint"],
+          answer: 1
+        },
+        {
+          topic: "Spreadsheets",
+          q: "Which application software is best suited for financial calculations, rows/columns data entry, and charts?",
+          options: ["Microsoft Excel and Google Sheets", "CorelDRAW and Photoshop", "Google Slides and PowerPoint", "FlipaClip and Blender"],
+          answer: 0
+        },
+        {
+          topic: "Presentation Software",
+          q: "To create visual slideshows for a school assembly or business pitch, which software should you use?",
+          options: ["MS Access or MySQL", "Microsoft PowerPoint or Google Slides", "WPS Office Spreadsheet", "Linux Terminal"],
+          answer: 1
+        },
+        {
+          topic: "Database Software",
+          q: "Which of the following pairs are Database Management Systems (DBMS) used to store structured records?",
+          options: ["MS Access and MySQL", "MS Paint and Canva", "CapCut and FlipaClip", "Weebly and Wix"],
+          answer: 0
+        },
+        {
+          topic: "Media & Graphics",
+          q: "Which software is a popular vector graphics editor widely used in Nigeria for designing flyers, logos, and banners?",
+          options: ["CorelDRAW", "MS Excel", "MySQL", "Google Docs"],
+          answer: 0
+        },
+        {
+          topic: "Media & Graphics",
+          q: "Adobe Photoshop and MS Paint are primarily classified under which category of application software?",
+          options: ["Database Software", "Graphics / Image Editing Software", "Operating Systems", "Spreadsheet Software"],
+          answer: 1
+        },
+        {
+          topic: "Media & Video Editing",
+          q: "Which application is widely used on mobile phones and PCs for trimming, adding captions, and editing social media videos?",
+          options: ["CapCut", "MS Access", "MySQL", "Google Sheets"],
+          answer: 0
+        },
+        {
+          topic: "Media & Graphics",
+          q: "Canva is best described as a cloud-based:",
+          options: ["Graphic design and visual content creation platform", "Relational database server", "Command-line operating system", "Antivirus utility"],
+          answer: 0
+        },
+        {
+          topic: "Animation & Game Dev",
+          q: "Which free, open-source software is used for professional 3D modeling, sculpting, and 3D animation?",
+          options: ["Blender", "WPS Office", "Google Sites", "MS Word"],
+          answer: 0
+        },
+        {
+          topic: "Animation & Game Dev",
+          q: "Which mobile-friendly app allows young creators to draw frame-by-frame 2D cartoons and animations?",
+          options: ["FlipaClip", "MySQL", "MS Excel", "Google Docs"],
+          answer: 0
+        },
+        {
+          topic: "Animation & Game Dev",
+          q: "Scratch and Construct 3 are educational and commercial tools designed primarily for:",
+          options: ["2D Game Development and visual block/event coding", "Editing bank spreadsheets", "Managing school databases", "Scanning viruses"],
+          answer: 0
+        },
+        {
+          topic: "Drag-and-Drop Builders",
+          q: "What is 'Drag-and-Drop' software?",
+          options: ["Software that deletes files when dragged to the Recycle Bin", "No-code/low-code software that lets users build websites or apps visually by dragging elements onto a canvas", "Software that only works without a mouse", "A tool for repairing damaged hard drives"],
+          answer: 1
+        },
+        {
+          topic: "Website Builders",
+          q: "Which of the following is a set of popular drag-and-drop Website Builders?",
+          options: ["Weebly, Wix, WordPress (Elementor), and Google Sites", "MySQL, MS Access, Oracle, MongoDB", "Windows, Linux, macOS, iOS", "CapCut, FlipaClip, Blender, Paint"],
+          answer: 0
+        },
+        {
+          topic: "Website Builders",
+          q: "Which plugin turns WordPress into a visual drag-and-drop page builder?",
+          options: ["Elementor", "MySQL", "Photoshop", "Scratch"],
+          answer: 0
+        },
+        {
+          topic: "Mobile App Builders",
+          q: "MIT App Inventor, Thunkable, Glide, and AppCreator24 are examples of:",
+          options: ["No-code / Drag-and-drop Mobile App Builders", "Desktop Operating Systems", "Spreadsheet Calculators", "3D Rendering Engines"],
+          answer: 0
+        },
+        {
+          topic: "Mobile App Builders",
+          q: "Which mobile app builder turns data from a Google Sheet directly into a working mobile app?",
+          options: ["Glide", "MS Paint", "FlipaClip", "CorelDRAW"],
+          answer: 0
+        },
+        {
+          topic: "Web Acronyms",
+          q: "What does the web acronym HTML stand for?",
+          options: ["HyperText Markup Language", "High Tech Modern Link", "Hyperlink Text Management Logic", "Home Tool Markup Language"],
+          answer: 0
+        },
+        {
+          topic: "Web Acronyms",
+          q: "What does CSS stand for in web design?",
+          options: ["Computer Style System", "Cascading Style Sheets", "Creative Script Software", "Central Server Security"],
+          answer: 1
+        },
+        {
+          topic: "Web Acronyms",
+          q: "In web development, the acronym JS stands for:",
+          options: ["JavaSystem", "JavaScript", "Just Style", "Joint Server"],
+          answer: 1
+        },
+        {
+          topic: "Web Acronyms",
+          q: "What does the 'S' in HTTPS stand for when visiting a secure banking or school website?",
+          options: ["Simple", "Secure", "Standard", "Server"],
+          answer: 1
+        },
+        {
+          topic: "Web Acronyms",
+          q: "What does IP stand for in 'IP Address'?",
+          options: ["Internet Provider", "Internet Protocol", "Internal Program", "Instant Page"],
+          answer: 1
+        },
+        {
+          topic: "Web Acronyms",
+          q: "Who invented the World Wide Web (WWW)?",
+          options: ["Bill Gates", "Tim Berners-Lee", "Mark Zuckerberg", "Elon Musk"],
+          answer: 1
+        },
+        {
+          topic: "Web & Telecom Acronyms",
+          q: "In mobile telecommunications, what does the acronym SIM stand for?",
+          options: ["System Internet Module", "Subscriber Identity Module", "Signal Information Memory", "Standard International Mobile"],
+          answer: 1
+        },
+        {
+          topic: "Web Acronyms",
+          q: "The word INTERNET is an acronym derived from:",
+          options: ["International Network", "Internal Net", "Interconnected Technology", "Interactive Net"],
+          answer: 0
+        },
+        {
+          topic: "Digital Literacy",
+          q: "What does 'Digital Literacy' mean for a 21st-century student?",
+          options: ["Only knowing how to play video games", "The ability to safely, ethically, and effectively find, evaluate, create, and communicate information using digital technologies", "Memorizing every computer brand name", "Repairing broken laptop screens"],
+          answer: 1
+        },
+        {
+          topic: "Digital Literacy",
+          q: "Which of the following is the strongest and safest password practice?",
+          options: ["Using your first name and birth year (e.g., emeka2012)", "Using '12345678' so you never forget it", "Combining uppercase letters, lowercase letters, numbers, and symbols (e.g., V!ctory#26Sch)", "Sharing your password with your best friend"],
+          answer: 2
+        },
+        {
+          topic: "Digital Literacy",
+          q: "Receiving a deceptive email pretending to be from your bank asking for your PIN or password is called:",
+          options: ["Phishing", "Coding", "Debugging", "Blogging"],
+          answer: 0
+        },
+        {
+          topic: "Digital Literacy",
+          q: "The trail of data, posts, and comments you leave behind whenever you use the internet is known as your:",
+          options: ["Digital Footprint", "Hard Disk Sector", "RAM Cache", "IP Router"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "ChatGPT, Google Gemini, Claude, and Grok are best categorized as:",
+          options: ["Generative AI Conversational Assistants / Large Language Models", "Spreadsheet Macros", "Antivirus Firewalls", "Operating System Kernels"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI-powered platform is specifically designed to generate complete presentations, slide decks, and documents from a text prompt?",
+          options: ["Gamma", "MySQL", "FlipaClip", "MS Paint"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI tool specializes in generating high-resolution digital artwork, illustrations, and game assets from text descriptions?",
+          options: ["Leonardo AI", "WPS Office", "Google Sheets", "MS Access"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI assistant is integrated directly into WhatsApp, Instagram, and Facebook by Meta?",
+          options: ["Meta AI", "Claude", "Gamma", "Construct 3"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which company developed the AI assistant named 'Claude'?",
+          options: ["Anthropic", "Microsoft", "Apple", "Oracle"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools & Ethics",
+          q: "When using AI tools like ChatGPT or Gemini for school research, what is the best digital literacy habit?",
+          options: ["Copy and paste everything blindly without reading", "Fact-check AI outputs against trusted textbooks and use AI to understand concepts rather than cheat", "Assume AI never makes mistakes", "Share private family passwords with the chatbot"],
+          answer: 1
+        }
+      ],
+
+      "SS 1–3": [
+        {
+          topic: "System Software",
+          q: "Which of the following is a proprietary mobile operating system developed by Huawei Technologies?",
+          options: ["HarmonyOS (Huawei OS)", "macOS", "Ubuntu Linux", "MS-DOS"],
+          answer: 0
+        },
+        {
+          topic: "System Software",
+          q: "What is the core component of an operating system that manages CPU scheduling, memory allocation, and hardware communication?",
+          options: ["The Kernel", "The Browser", "The Spreadsheet", "The Compiler"],
+          answer: 0
+        },
+        {
+          topic: "Operating Systems",
+          q: "Which of these lists contains ONLY Operating Systems?",
+          options: ["Windows OS, macOS, Linux, Android/AOS, Huawei OS, iOS", "Windows OS, MS Word, Linux, Canva, iOS", "Android, MySQL, phpMyAdmin, Blender, macOS", "iOS, CorelDRAW, Scratch, CapCut, Linux"],
+          answer: 0
+        },
+        {
+          topic: "Application Software",
+          q: "Which group consists strictly of Word Processing applications?",
+          options: ["MS Word, Google Docs, WPS Office", "MS Excel, Google Sheets, MySQL", "PowerPoint, Google Slides, Gamma", "Photoshop, CorelDRAW, Canva"],
+          answer: 0
+        },
+        {
+          topic: "Spreadsheets",
+          q: "In MS Excel and Google Sheets, every formula must begin with which symbol?",
+          options: ["#", "=", "@", "$"],
+          answer: 1
+        },
+        {
+          topic: "Presentation Software",
+          q: "Microsoft PowerPoint and Google Slides are primarily used for:",
+          options: ["Relational database indexing", "Structured visual presentations and slide decks", "3D polygon sculpting", "Android APK compilation"],
+          answer: 1
+        },
+        {
+          topic: "Databases",
+          q: "What is the role of phpMyAdmin in web and database development?",
+          options: ["A web-based graphical administration tool for managing MySQL/MariaDB databases", "A 2D cartoon animation app", "A video editing software", "A mobile game engine"],
+          answer: 0
+        },
+        {
+          topic: "Databases",
+          q: "Which language is standard for querying and managing data in MySQL and MS Access?",
+          options: ["SQL (Structured Query Language)", "HTML", "CSS", "Scratch"],
+          answer: 0
+        },
+        {
+          topic: "Media & Graphics",
+          q: "What is the key technical difference between CorelDRAW and Adobe Photoshop?",
+          options: ["CorelDRAW is primarily vector-based (scalable paths), while Photoshop is primarily raster/pixel-based", "CorelDRAW edits audio, while Photoshop edits spreadsheets", "Photoshop only runs on Android phones", "CorelDRAW is an operating system"],
+          answer: 0
+        },
+        {
+          topic: "Media & Graphics",
+          q: "Which combination of tools is best suited for modern social media graphic design and short-form video editing?",
+          options: ["Canva and CapCut", "MySQL and phpMyAdmin", "Linux and MS-DOS", "MS Access and Excel"],
+          answer: 0
+        },
+        {
+          topic: "Animation, App & Game Dev",
+          q: "Which tool allows students to build and export installable Android APK apps directly via a web interface without writing Java/Kotlin code?",
+          options: ["AppCreator24", "MS Paint", "WPS Office", "phpMyAdmin"],
+          answer: 0
+        },
+        {
+          topic: "Animation, App & Game Dev",
+          q: "Compare Blender, FlipaClip, and Scratch accurately:",
+          options: ["Blender is for 3D modeling/animation, FlipaClip is for 2D frame-by-frame animation, and Scratch is for block-based interactive games/animations", "All three are relational database servers", "Blender is a word processor, FlipaClip is an OS, and Scratch is a browser", "All three are antivirus programs"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI platform developed by Moonshot AI is renowned for long-context document analysis and research synthesis?",
+          options: ["Kimi AI", "Suno AI", "FlipaClip", "CorelDRAW"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools (Music Generation)",
+          q: "Which generative AI tool specializes in creating complete original songs with vocals, lyrics, and instrumentation from text prompts?",
+          options: ["Suno AI", "phpMyAdmin", "Leonardo AI", "Botpress"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools (Chatbots & Agents)",
+          q: "What is Botpress primarily used for in modern AI engineering?",
+          options: ["Building, customizing, and deploying conversational AI chatbots and agents", "Editing 4K cinema videos", "Designing vector logos", "Managing MySQL tables"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI platform is widely used for generating game art, photorealistic concepts, and consistent visual styles?",
+          options: ["Leonardo AI", "Suno AI", "MS Excel", "WPS Office"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which AI tool rapidly turns an outline or prompt into structured web-based presentation slides?",
+          options: ["Gamma", "AppCreator24", "phpMyAdmin", "Linux"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which company developed the Grok AI assistant?",
+          options: ["xAI", "Google", "Anthropic", "Meta"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Which set lists four prominent general-purpose Large Language Model (LLM) assistants?",
+          options: ["ChatGPT, Gemini, Claude, Grok", "Blender, Scratch, CapCut, Canva", "MySQL, Access, Excel, Sheets", "Windows, Linux, iOS, macOS"],
+          answer: 0
+        },
+        {
+          topic: "AI Tools",
+          q: "Meta AI uses which family of open-weights large language models developed by Meta?",
+          options: ["Llama", "GPT-4", "Claude 3", "Gemini Pro"],
+          answer: 0
+        },
+        {
+          topic: "Digital Literacy",
+          q: "Enabling Two-Factor Authentication (2FA) on your email or banking app protects you by:",
+          options: ["Requiring a second verification step (like an OTP or authenticator code) in addition to your password", "Making your password visible to everyone", "Disabling internet encryption", "Deleting your browser history automatically"],
+          answer: 0
+        },
+        {
+          topic: "Digital Literacy",
+          q: "What is 'Deepfake' media in the context of modern digital literacy?",
+          options: ["Synthetic video, audio, or images manipulated using AI to convincingly mimic a real person", "A deep ocean fiber-optic cable", "A secure database backup", "A high-speed gaming monitor"],
+          answer: 0
+        },
+        {
+          topic: "Digital Literacy",
+          q: "Which Creative Commons (CC) rule applies when a creator shares work under 'CC BY'?",
+          options: ["Others may use and remix the work as long as they give proper credit (attribution) to the original creator", "Nobody is allowed to view the work", "The work must be deleted after 24 hours", "Only government officials can download it"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What does the computer acronym BIOS stand for?",
+          options: ["Basic Input/Output System", "Binary Internet Operating Service", "Built-In Optical Storage", "Broadband Integrated Online System"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What is the key difference between RAM and ROM?",
+          options: ["RAM is volatile temporary working memory; ROM is non-volatile permanent startup memory", "RAM stores videos permanently; ROM is only for printers", "ROM is faster than CPU registers", "There is no difference between them"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What do the acronyms LAN and WAN stand for in computer networking?",
+          options: ["Local Area Network and Wide Area Network", "Large Access Node and Wireless Area Node", "Linked Application Net and Web Access Net", "Local Array Number and Wide Array Number"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "In web and networking terminology, what does DNS stand for?",
+          options: ["Domain Name System", "Digital Network Security", "Data Node Server", "Dynamic Number Storage"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What does VPN stand for, and what is its main function?",
+          options: ["Virtual Private Network — encrypts internet traffic and masks IP address for privacy", "Visual Processing Node — renders 3D graphics", "Verified Public Network — boosts Wi-Fi signal strength", "Variable Program Number — tracks software licenses"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What does API stand for in full-stack software development?",
+          options: ["Application Programming Interface", "Automated Protocol Integration", "Advanced Page Inspector", "Application Process Index"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What does URL stand for?",
+          options: ["Uniform Resource Locator", "Universal Routing Link", "Unified Retrieval Language", "User Registration List"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "In computer storage, an SSD is much faster than a traditional HDD because SSD stands for:",
+          options: ["Solid-State Drive", "Super Speed Disk", "System Storage Device", "Serial Sector Drive"],
+          answer: 0
+        },
+        {
+          topic: "Computer Acronyms",
+          q: "What does GPU stand for, and why is it critical for modern AI and 3D graphics?",
+          options: ["Graphics Processing Unit — performs massive parallel mathematical computations", "General Power Unit — regulates voltage", "Global Protocol Utility — manages DNS", "Graphical Page Uploader — compresses images"],
+          answer: 0
+        },
+        {
+          topic: "AI & Prompt Engineering",
+          q: "What is 'Prompt Engineering'?",
+          options: ["The practice of crafting clear, structured, and context-rich instructions to guide generative AI models toward accurate outputs", "Repairing broken laptop motherboards", "Writing low-level assembly code for printers", "Installing Windows via USB"],
+          answer: 0
+        },
+        {
+          topic: "AI & Prompt Engineering",
+          q: "Which prompt engineering technique involves giving the AI 2 or 3 examples of desired input-output pairs inside the prompt?",
+          options: ["Few-shot prompting", "Zero-voltage prompting", "Brute-force compiling", "Kernel panicking"],
+          answer: 0
+        },
+        {
+          topic: "AI & Prompt Engineering",
+          q: "When writing a prompt for AI Music Generation (e.g., Suno AI), which combination of details produces the best musical result?",
+          options: ["Genre, tempo/BPM, mood, key instruments, and vocal style (e.g., 'Upbeat Afrobeats, 112 BPM, talking drum, bright brass, energetic male vocals')", "Only typing the word 'Song'", "Pasting a raw SQL database dump", "Typing a CSS color hex code"],
+          answer: 0
+        },
+        {
+          topic: "AI & Prompt Engineering",
+          q: "When prompting AI Video Generation models, specifying 'cinematic drone tracking shot, golden hour lighting, 24fps, shallow depth of field' controls:",
+          options: ["Camera movement, lighting, and visual cinematography", "Database primary keys", "Spreadsheet cell borders", "Audio bitrate compression"],
+          answer: 0
+        },
+        {
+          topic: "AI & Prompt Engineering",
+          q: "In AI Graphics Generation (e.g., Leonardo AI), what is a 'Negative Prompt' used for?",
+          options: ["Specifying unwanted elements to exclude from the generated image (e.g., 'blurry, extra fingers, watermark, low resolution')", "Insulting the AI model", "Deleting your user account", "Turning color images into black-and-white text"],
+          answer: 0
+        },
+        {
+          topic: "AI & Vibe Coding",
+          q: "What does 'Vibe Coding' refer to in modern AI-assisted software development?",
+          options: ["Building functional apps and websites by describing desired features, UI design, and behavior in natural language to an AI coding assistant and iterating rapidly", "Coding only while listening to loud music", "Writing binary machine code by hand without a monitor", "Designing posters in CorelDRAW"],
+          answer: 0
+        },
+        {
+          topic: "AI & Vibe Coding",
+          q: "What is an essential engineering responsibility when 'vibe coding' a production web application?",
+          options: ["Reviewing, testing, and verifying the AI-generated code for security, responsiveness, and edge-case bugs before deployment", "Deploying untested code directly to millions of users without checking it", "Never reading error messages", "Deleting all CSS files"],
+          answer: 0
+        },
+        {
+          topic: "AI Concepts",
+          q: "When a Large Language Model confidently invents false facts or non-existent citations, this phenomenon is called:",
+          options: ["AI Hallucination", "Overclocking", "Defragmentation", "Phishing"],
+          answer: 0
+        },
+        {
+          topic: "Emerging Tech (AI & ML)",
+          q: "How is Machine Learning (ML) best distinguished from traditional rule-based programming?",
+          options: ["In ML, algorithms learn patterns from training data to make predictions rather than following only explicit hard-coded if-else rules", "ML requires no data at all", "Traditional programming uses neural networks exclusively", "ML only works on calculators"],
+          answer: 0
+        },
+        {
+          topic: "Emerging Tech (IoT)",
+          q: "What is the Internet of Things (IoT)?",
+          options: ["A network of physical devices, sensors, vehicles, and appliances embedded with software and connectivity to collect and exchange data", "A social media platform for students", "A type of USB flash drive", "A website builder like Wix"],
+          answer: 0
+        },
+        {
+          topic: "Emerging Tech (IoT)",
+          q: "Which of the following is a practical application of IoT in smart agriculture or smart homes?",
+          options: ["Soil moisture sensors that automatically trigger farm irrigation systems via the cloud", "Typing an essay in MS Word", "Drawing a triangle in MS Paint", "Printing a timetable"],
+          answer: 0
+        },
+        {
+          topic: "Nigerian Digital Ecosystem (FinTech)",
+          q: "Which of the following are leading Nigerian FinTech payment gateways enabling online merchant checkouts?",
+          options: ["Paystack and Flutterwave", "CorelDRAW and FlipaClip", "Weebly and Google Sites", "phpMyAdmin and Scratch"],
+          answer: 0
+        },
+        {
+          topic: "Nigerian Digital Ecosystem (USSD)",
+          q: "Why does USSD banking (e.g., *737#, *901#, *919#) remain vital for financial inclusion across Nigeria?",
+          options: ["It allows instant mobile banking transactions on any basic feature phone without requiring an internet data connection", "It requires 5G fiber optic cables", "It only works on Apple MacBooks", "It is used for 3D video rendering"],
+          answer: 0
+        },
+        {
+          topic: "Nigerian Digital Ecosystem (Identity)",
+          q: "In Nigeria, NIN stands for National Identification Number, which is managed by:",
+          options: ["NIMC (National Identity Management Commission)", "NCC (Nigerian Communications Commission)", "JAMB", "CBN"],
+          answer: 0
+        },
+        {
+          topic: "Nigerian Digital Ecosystem (Identity)",
+          q: "How does NIN biometric verification strengthen Nigeria's digital economy?",
+          options: ["It links unique fingerprint and facial biometrics to a citizen's digital identity to prevent fraud in banking, SIM registration, and exams", "It increases laptop battery life", "It replaces HTML5 in web browsers", "It compresses MP4 video files"],
+          answer: 0
+        },
+        {
+          topic: "Web & Cloud Deployment",
+          q: "What is the primary role of platforms like Vercel in modern full-stack web development?",
+          options: ["Hosting frontend websites and running serverless backend API functions on a global edge network", "Designing 2D cartoon characters", "Editing audio tracks like Suno AI", "Replacing operating systems on desktop PCs"],
+          answer: 0
+        },
+        {
+          topic: "Web & Cloud Deployment",
+          q: "What is a Serverless Function (such as /api/submit-exam.js on Vercel)?",
+          options: ["On-demand backend code that executes in the cloud in response to HTTP requests without managing a physical server 24/7", "A website that works without any HTML", "A computer without a CPU", "An offline MS Word macro"],
+          answer: 0
+        },
+        {
+          topic: "HTML5 & Web Standards",
+          q: "What is the purpose of the <!DOCTYPE html> declaration at the very top of an HTML5 document?",
+          options: ["It instructs the web browser to render the page in modern HTML5 standards mode", "It imports Python libraries", "It connects directly to a MySQL database", "It encrypts user passwords"],
+          answer: 0
+        },
+        {
+          topic: "CSS3 & Responsive Design",
+          q: "Which CSS3 feature enables a single website layout to adapt smoothly across smartphones, tablets, and desktop monitors?",
+          options: ["Media Queries (@media) combined with Flexbox/Grid", "SQL JOIN statements", "BIOS firmware updates", "Frame-by-frame animation"],
+          answer: 0
+        },
+        {
+          topic: "JavaScript & DOM",
+          q: "In modern JavaScript, which method selects the first HTML element matching a CSS selector (such as '#submitBtn')?",
+          options: ["document.querySelector('#submitBtn')", "System.out.println()", "SELECT * FROM buttons", "css.grabElement()"],
+          answer: 0
+        },
+        {
+          topic: "Cybersecurity",
+          q: "What is Ransomware?",
+          options: ["Malicious software that encrypts a victim's files and demands payment (ransom) to restore access", "Free open-source educational software", "A tool for speeding up Wi-Fi", "A type of ergonomic keyboard"],
+          answer: 0
+        },
+        {
+          topic: "Cloud Computing",
+          q: "Google Drive, iCloud, and Microsoft OneDrive are everyday examples of:",
+          options: ["Cloud Storage services", "Local ROM chips", "Input pointing devices", "Compiler software"],
+          answer: 0
+        },
+        {
+          topic: "Version Control",
+          q: "Why do software developers push their code repositories to GitHub before deploying to Vercel?",
+          options: ["For version control, collaborative code tracking, backup, and automated continuous deployment", "To edit videos like CapCut", "To check NIN numbers", "To replace RAM"],
+          answer: 0
+        },
+        {
+          topic: "Data Formats",
+          q: "Which lightweight text format (key-value pairs) is most commonly used to send data between a web browser and a REST API?",
+          options: ["JSON (JavaScript Object Notation)", "MP3", "BMP", "EXE"],
+          answer: 0
+        },
+        {
+          topic: "Digital Ecosystem",
+          q: "In Nigeria, the Central Bank of Nigeria (CBN) introduced the BVN primarily to curb banking fraud. What does BVN stand for?",
+          options: ["Bank Verification Number", "Broadband Virtual Network", "Biometric Value Node", "Basic Verification Name"],
+          answer: 0
+        },
+        {
+          topic: "Emerging Tech (AR vs VR)",
+          q: "What is the main difference between Virtual Reality (VR) and Augmented Reality (AR)?",
+          options: ["VR immerses the user in a completely simulated digital environment, whereas AR overlays digital elements onto the real physical world", "AR requires a headset that blocks all real-world sight, while VR uses paper", "VR is only for spreadsheets", "There is no difference"],
+          answer: 0
+        },
+        {
+          topic: "Emerging Tech (Telemedicine)",
+          q: "How does Telemedicine improve healthcare delivery in Nigeria?",
+          options: ["It enables patients in remote or urban areas to consult doctors virtually via video, mobile apps, and digital diagnostics", "It manufactures physical stethoscopes", "It replaces hospital electricity grids", "It is a video game engine"],
+          answer: 0
+        },
+        {
+          topic: "AI Ethics & Future of Work",
+          q: "Which skill combination best prepares Victory Schools senior students for the global digital economy?",
+          options: ["Strong digital literacy, prompt engineering, software/web development fundamentals, and ethical critical thinking", "Avoiding all computers and AI tools", "Memorizing floppy disk sizes", "Using only single-finger typing"],
+          answer: 0
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 2. EXAM CONFIGURATION PER CLASS LEVEL
+     * =========================================================================
+     */
+    const CLASS_CONFIG = {
+      "JSS 1": {
+        totalQuestions: 25,
+        durationMinutes: 20,
+        pointsLabel: "4 points each = 100 Points"
+      },
+      "JSS 2–3": {
+        totalQuestions: 40,
+        durationMinutes: 30,
+        pointsLabel: "2.5 points each = 100 Points"
+      },
+      "SS 1–3": {
+        totalQuestions: 60,
+        durationMinutes: 40,
+        pointsLabel: "~1.67 points each = 100 Points"
+      }
+    };
+
+    const TEACHER_PASSCODE = "VICTORY2026";
+    const STORAGE_KEY = "victory_schools_cbt_submissions_v1";
+
+    /**
+     * =========================================================================
+     * 3. APPLICATION STATE
+     * =========================================================================
+     */
+    let examState = {
+      active: false,
+      studentName: "",
+      examId: "",
+      studentClass: "",
+      questions: [],
+      userAnswers: [], // index of selected option (0-3) or null
+      currentIndex: 0,
+      timeRemainingSeconds: 0,
+      timerInterval: null
+    };
+
+    /**
+     * =========================================================================
+     * 4. DOM ELEMENT REFERENCES
+     * =========================================================================
+     */
+    const views = {
+      login: document.getElementById("loginView"),
+      exam: document.getElementById("examView"),
+      result: document.getElementById("resultView"),
+      admin: document.getElementById("adminView")
+    };
+
+    // Header elements
+    const headerRightDefault = document.getElementById("headerRightDefault");
+    const headerRightExam = document.getElementById("headerRightExam");
+    const headerStudentName = document.getElementById("headerStudentName");
+    const headerStudentClass = document.getElementById("headerStudentClass");
+    const countdownDisplay = document.getElementById("countdownDisplay");
+    const timerBox = document.getElementById("timerBox");
+
+    // Login elements
+    const loginForm = document.getElementById("loginForm");
+    const studentNameInput = document.getElementById("studentName");
+    const examIdInput = document.getElementById("examId");
+    const studentClassSelect = document.getElementById("studentClass");
+    const loginErrorBox = document.getElementById("loginErrorBox");
+    const loginErrorText = document.getElementById("loginErrorText");
+    const classSummaryCard = document.getElementById("classSummaryCard");
+    const summaryClassTitle = document.getElementById("summaryClassTitle");
+    const summaryClassDetails = document.getElementById("summaryClassDetails");
+    const summaryTimeBadge = document.getElementById("summaryTimeBadge");
+
+    // Exam elements
+    const mobileStudentName = document.getElementById("mobileStudentName");
+    const mobileStudentClass = document.getElementById("mobileStudentClass");
+    const mobileAnsweredCounter = document.getElementById("mobileAnsweredCounter");
+    const questionNumberBadge = document.getElementById("questionNumberBadge");
+    const questionTopicBadge = document.getElementById("questionTopicBadge");
+    const questionPointsBadge = document.getElementById("questionPointsBadge");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const openSubmitModalBtn = document.getElementById("openSubmitModalBtn");
+    const paletteProgressText = document.getElementById("paletteProgressText");
+    const questionGrid = document.getElementById("questionGrid");
+
+    // Modal elements
+    const submitModal = document.getElementById("submitModal");
+    const modalSummaryText = document.getElementById("modalSummaryText");
+    const modalUnansweredWarning = document.getElementById("modalUnansweredWarning");
+    const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+    const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+    // Result elements
+    const submissionReasonBadge = document.getElementById("submissionReasonBadge");
+    const syncStatusBadge = document.getElementById("syncStatusBadge");
+    const resStudentName = document.getElementById("resStudentName");
+    const resExamId = document.getElementById("resExamId");
+    const resStudentClass = document.getElementById("resStudentClass");
+    const resTimestamp = document.getElementById("resTimestamp");
+    const resScore = document.getElementById("resScore");
+    const resRawCount = document.getElementById("resRawCount");
+    const resPercentage = document.getElementById("resPercentage");
+    const resGrade = document.getElementById("resGrade");
+    const resRemark = document.getElementById("resRemark");
+    const toggleBreakdownBtn = document.getElementById("toggleBreakdownBtn");
+    const returnHomeBtn = document.getElementById("returnHomeBtn");
+    const breakdownContainer = document.getElementById("breakdownContainer");
+    const passedPill = document.getElementById("passedPill");
+    const failedPill = document.getElementById("failedPill");
+    const breakdownList = document.getElementById("breakdownList");
+
+    // Admin elements
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const adminLockCard = document.getElementById("adminLockCard");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const adminAuthForm = document.getElementById("adminAuthForm");
+    const adminPasscodeInput = document.getElementById("adminPasscode");
+    const adminAuthError = document.getElementById("adminAuthError");
+    const closeAdminLockBtn = document.getElementById("closeAdminLockBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const clearRecordsBtn = document.getElementById("clearRecordsBtn");
+    const exitAdminBtn = document.getElementById("exitAdminBtn");
+    const adminRecordsBody = document.getElementById("adminRecordsBody");
+
+    // Toast
+    const toastBox = document.getElementById("toastBox");
+    const toastMessage = document.getElementById("toastMessage");
+
+    /**
+     * =========================================================================
+     * 5. HELPER UTILITIES
+     * =========================================================================
+     */
+    function switchView(targetViewName) {
+      Object.keys(views).forEach((key) => {
+        views[key].classList.toggle("hidden", key !== targetViewName);
+      });
+
+      if (targetViewName === "exam") {
+        headerRightDefault.classList.add("hidden");
+        headerRightExam.classList.remove("hidden");
+      } else {
+        headerRightDefault.classList.remove("hidden");
+        headerRightExam.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBox.classList.remove("hidden");
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Fisher-Yates Shuffle for unbiased randomization per student session
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function calculateGrade(percentage) {
+      if (percentage >= 75) return { grade: "A1", remark: "Distinction", color: "text-emerald-600" };
+      if (percentage >= 70) return { grade: "B2", remark: "Very Good", color: "text-emerald-600" };
+      if (percentage >= 65) return { grade: "B3", remark: "Good", color: "text-blue-600" };
+      if (percentage >= 50) return { grade: "C6", remark: "Credit Pass", color: "text-blue-600" };
+      if (percentage >= 40) return { grade: "D7", remark: "Pass", color: "text-amber-600" };
+      return { grade: "F9", remark: "Needs Improvement", color: "text-red-600" };
+    }
+
+    /**
+     * =========================================================================
+     * 6. LOGIN & CLASS SELECTION LOGIC
+     * =========================================================================
+     */
+    studentClassSelect.addEventListener("change", () => {
+      const selected = studentClassSelect.value;
+      const cfg = CLASS_CONFIG[selected];
+      if (!cfg) return;
+
+      summaryClassTitle.textContent = `${selected} Digital Technology Exam`;
+      summaryClassDetails.textContent = `${cfg.totalQuestions} Questions • ${cfg.pointsLabel}`;
+      summaryTimeBadge.textContent = `${cfg.durationMinutes} MINS`;
+      classSummaryCard.classList.remove("hidden");
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = studentNameInput.value.trim();
+      const examId = examIdInput.value.trim() || "N/A";
+      const studentClass = studentClassSelect.value;
+
+      if (!name) {
+        loginErrorText.textContent = "Please enter your Student Full Name before starting the exam.";
+        loginErrorBox.classList.remove("hidden");
+        studentNameInput.focus();
+        return;
+      }
+
+      if (!studentClass || !QUESTION_BANK[studentClass]) {
+        loginErrorText.textContent = "Please select your Class Level (JSS 1, JSS 2–3, or SS 1–3).";
+        loginErrorBox.classList.remove("hidden");
+        studentClassSelect.focus();
+        return;
+      }
+
+      loginErrorBox.classList.add("hidden");
+      startExamSession(name, examId, studentClass);
+    });
+
+    /**
+     * =========================================================================
+     * 7. EXAM ENGINE: INITIALIZATION, TIMER, NAVIGATION & ANTI-CHEATING
+     * =========================================================================
+     */
+    function startExamSession(name, examId, studentClass) {
+      const config = CLASS_CONFIG[studentClass];
+      const rawPool = QUESTION_BANK[studentClass];
+
+      // Shuffle questions for this student session
+      const randomizedQuestions = shuffleArray(rawPool);
+
+      examState = {
+        active: true,
+        studentName: name,
+        examId: examId,
+        studentClass: studentClass,
+        questions: randomizedQuestions,
+        userAnswers: new Array(randomizedQuestions.length).fill(null),
+        currentIndex: 0,
+        timeRemainingSeconds: config.durationMinutes * 60,
+        timerInterval: null
+      };
+
+      // Populate Header & Mobile Banner
+      headerStudentName.textContent = name;
+      headerStudentClass.textContent = `${studentClass} • ID: ${examId}`;
+      mobileStudentName.textContent = name;
+      mobileStudentClass.textContent = `${studentClass} • ID: ${examId}`;
+
+      // Reset Timer Visuals
+      timerBox.classList.remove("bg-red-700", "border-red-500", "timer-urgent");
+      timerBox.classList.add("bg-slate-900", "border-slate-700");
+      countdownDisplay.textContent = formatTime(examState.timeRemainingSeconds);
+
+      // Build Palette & Render First Question
+      renderQuestionPalette();
+      renderCurrentQuestion();
+      switchView("exam");
+
+      // Start Countdown Timer
+      examState.timerInterval = setInterval(() => {
+        examState.timeRemainingSeconds--;
+        countdownDisplay.textContent = formatTime(Math.max(0, examState.timeRemainingSeconds));
+
+        // Visual urgency under 2 minutes
+        if (examState.timeRemainingSeconds <= 120 && examState.timeRemainingSeconds > 0) {
+          timerBox.classList.remove("bg-slate-900", "border-slate-700");
+          timerBox.classList.add("bg-red-700", "border-red-500", "timer-urgent");
+        }
+
+        if (examState.timeRemainingSeconds <= 0) {
+          clearInterval(examState.timerInterval);
+          finalizeExam("Time Expired — Auto-Submitted");
+        }
+      }, 1000);
+    }
+
+    function renderQuestionPalette() {
+      const total = examState.questions.length;
+      const answeredCount = examState.userAnswers.filter((ans) => ans !== null).length;
+
+      paletteProgressText.textContent = `${answeredCount} / ${total} Answered`;
+      mobileAnsweredCounter.textContent = `${answeredCount} / ${total} Answered`;
+
+      questionGrid.innerHTML = "";
+      examState.questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.setAttribute("aria-label", `Go to question ${idx + 1}`);
+
+        const isCurrent = idx === examState.currentIndex;
+        const isAnswered = examState.userAnswers[idx] !== null;
+
+        let classes =
+          "h-9 rounded-lg font-bold text-xs flex items-center justify-center transition cursor-pointer ";
+
+        if (isCurrent) {
+          classes += "bg-blue-600 text-white ring-2 ring-blue-300 shadow-2xs";
+        } else if (isAnswered) {
+          classes += "bg-emerald-600 text-white hover:bg-emerald-700";
+        } else {
+          classes += "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          examState.currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionPalette();
+        });
+
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const idx = examState.currentIndex;
+      const total = examState.questions.length;
+      const currentQ = examState.questions[idx];
+      const selectedOption = examState.userAnswers[idx];
+
+      // Points per question display
+      const ptsPerQ = (100 / total).toFixed(total === 60 ? 2 : total === 40 ? 1 : 0);
+
+      questionNumberBadge.textContent = `Question ${idx + 1} of ${total}`;
+      questionTopicBadge.textContent = currentQ.topic;
+      questionPointsBadge.textContent = `${ptsPerQ} Marks`;
+      questionText.textContent = currentQ.q;
+
+      // Render Option Cards (A, B, C, D)
+      const optionLetters = ["A", "B", "C", "D"];
+      optionsContainer.innerHTML = "";
+
+      currentQ.options.forEach((optText, optIdx) => {
+        const isSelected = selectedOption === optIdx;
+        const label = document.createElement("label");
+        label.className = `option-card flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer select-none ${
+          isSelected
+            ? "border-blue-600 bg-blue-50/70 text-slate-900 shadow-2xs"
+            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700"
+        }`;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "cbt_option";
+        radio.value = optIdx;
+        radio.checked = isSelected;
+        radio.className = "sr-only";
+
+        radio.addEventListener("change", () => {
+          examState.userAnswers[idx] = optIdx;
+          renderCurrentQuestion();
+          renderQuestionPalette();
+        });
+
+        const badge = document.createElement("span");
+        badge.className = `w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition ${
+          isSelected
+            ? "bg-blue-600 text-white"
+            : "bg-slate-100 text-slate-700 border border-slate-300"
+        }`;
+        badge.textContent = optionLetters[optIdx];
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "text-sm sm:text-base font-medium leading-snug pt-0.5";
+        textSpan.textContent = optText;
+
+        label.appendChild(radio);
+        label.appendChild(badge);
+        label.appendChild(textSpan);
+        optionsContainer.appendChild(label);
+      });
+
+      // Update Prev / Next Buttons
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === total - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (examState.currentIndex > 0) {
+        examState.currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionPalette();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (examState.currentIndex < examState.questions.length - 1) {
+        examState.currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionPalette();
+      }
+    });
+
+    // Confirmation Modal Triggers
+    openSubmitModalBtn.addEventListener("click", () => {
+      const total = examState.questions.length;
+      const answered = examState.userAnswers.filter((a) => a !== null).length;
+      const unanswered = total - answered;
+
+      modalSummaryText.textContent = `You have answered ${answered} out of ${total} questions. Once submitted, you cannot return to modify your answers.`;
+
+      if (unanswered > 0) {
+        modalUnansweredWarning.textContent = `Warning: You still have ${unanswered} unanswered question${
+          unanswered > 1 ? "s" : ""
+        }!`;
+        modalUnansweredWarning.classList.remove("hidden");
+      } else {
+        modalUnansweredWarning.classList.add("hidden");
+      }
+
+      submitModal.classList.remove("hidden");
+    });
+
+    cancelSubmitBtn.addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+    });
+
+    confirmSubmitBtn.addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+      finalizeExam("Submitted by Candidate");
+    });
+
+    // Anti-Cheating: Prevent accidental tab close / page refresh during active exam
+    window.addEventListener("beforeunload", (e) => {
+      if (examState.active) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // Subtle tab-switch warning toast during active exam
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.active) {
+        showToast("Warning: Leaving the exam tab is logged by the CBT monitor.");
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 8. GRADING, RESULT SUMMARY & SERVERLESS API SUBMISSION
+     * =========================================================================
+     */
+    async function finalizeExam(reasonLabel) {
+      if (!examState.active) return;
+      examState.active = false;
+      clearInterval(examState.timerInterval);
+
+      const totalQuestions = examState.questions.length;
+      let correctCount = 0;
+
+      examState.questions.forEach((qItem, idx) => {
+        if (examState.userAnswers[idx] === qItem.answer) {
+          correctCount++;
+        }
+      });
+
+      // Exact auto-calculation to 100 Points (JSS1: *4, JSS2-3: *2.5, SS1-3: *100/60)
+      const rawScore = (correctCount / totalQuestions) * 100;
+      const finalScore = Number.isInteger(rawScore) ? rawScore : Number(rawScore.toFixed(2));
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      const gradeInfo = calculateGrade(percentage);
+      const timestamp = new Date().toISOString();
+      const readableDate = new Date(timestamp).toLocaleString();
+
+      // Populate Result View
+      submissionReasonBadge.textContent = reasonLabel;
+      resStudentName.textContent = examState.studentName;
+      resExamId.textContent = examState.examId;
+      resStudentClass.textContent = examState.studentClass;
+      resTimestamp.textContent = readableDate;
+
+      resScore.textContent = finalScore;
+      resRawCount.textContent = `${correctCount} of ${totalQuestions} Correct`;
+      resPercentage.textContent = `${percentage}%`;
+      resGrade.textContent = gradeInfo.grade;
+      resGrade.className = `text-3xl sm:text-4xl font-extrabold mt-1 ${gradeInfo.color}`;
+      resRemark.textContent = gradeInfo.remark;
+
+      // Build Question-by-Question Breakdown
+      passedPill.textContent = `${correctCount} Passed`;
+      failedPill.textContent = `${totalQuestions - correctCount} Failed`;
+      breakdownContainer.classList.add("hidden");
+      toggleBreakdownBtn.textContent = "Show Question-by-Question Review";
+
+      const optionLetters = ["A", "B", "C", "D"];
+      breakdownList.innerHTML = "";
+
+      examState.questions.forEach((qItem, idx) => {
+        const userAns = examState.userAnswers[idx];
+        const isCorrect = userAns === qItem.answer;
+
+        const itemDiv = document.createElement("div");
+        itemDiv.className = `p-4 rounded-xl border ${
+          isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-red-50/50 border-red-200"
+        }`;
+
+        const userChoiceText =
+          userAns !== null ? `${optionLetters[userAns]}. ${qItem.options[userAns]}` : "No Answer Selected";
+        const correctChoiceText = `${optionLetters[qItem.answer]}. ${qItem.options[qItem.answer]}`;
+
+        itemDiv.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-slate-900">
+              <span class="text-slate-500 mr-1">Q${idx + 1}.</span> ${qItem.q}
+            </p>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold shrink-0 ${
+              isCorrect ? "bg-emerald-600 text-white" : "bg-red-600 text-white"
+            }">
+              ${isCorrect ? "PASS" : "FAIL"}
+            </span>
+          </div>
+          <div class="mt-2 text-xs space-y-1">
+            <p class="${isCorrect ? "text-emerald-800 font-semibold" : "text-red-700 font-semibold"}">
+              Your Answer: ${userChoiceText}
+            </p>
+            ${
+              !isCorrect
+                ? `<p class="text-emerald-800 font-semibold">Correct Answer: ${correctChoiceText}</p>`
+                : ""
+            }
+          </div>
+        `;
+        breakdownList.appendChild(itemDiv);
+      });
+
+      switchView("result");
+
+      // Payload matching Vercel Serverless API specification
+      const submissionPayload = {
+        studentName: examState.studentName,
+        examId: examState.examId,
+        studentClass: examState.studentClass,
+        score: finalScore,
+        totalQuestions: totalQuestions,
+        percentage: percentage,
+        grade: gradeInfo.grade,
+        timestamp: timestamp
+      };
+
+      // Save locally for Teacher Admin CSV Export
+      saveSubmissionLocally(submissionPayload);
+
+      // Transmit POST request to Vercel Serverless Endpoint (/api/submit-exam)
+      syncStatusBadge.textContent = "Syncing to /api/submit-exam...";
+      try {
+        const response = await fetch("/api/submit-exam", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(submissionPayload)
+        });
+
+        if (response.ok) {
+          syncStatusBadge.textContent = "● Saved to Cloud Server";
+          syncStatusBadge.className =
+            "px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-xs font-semibold text-emerald-200";
+        } else {
+          throw new Error("Server returned non-200 status");
+        }
+      } catch (err) {
+        // Graceful fallback when running standalone locally without Vercel edge server
+        syncStatusBadge.textContent = "● Saved Locally (Ready for Vercel Sync)";
+        syncStatusBadge.className =
+          "px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-xs font-semibold text-amber-200";
+      }
+    }
+
+    toggleBreakdownBtn.addEventListener("click", () => {
+      const isHidden = breakdownContainer.classList.contains("hidden");
+      breakdownContainer.classList.toggle("hidden", !isHidden);
+      toggleBreakdownBtn.textContent = isHidden
+        ? "Hide Question-by-Question Review"
+        : "Show Question-by-Question Review";
+    });
+
+    returnHomeBtn.addEventListener("click", () => {
+      loginForm.reset();
+      classSummaryCard.classList.add("hidden");
+      switchView("login");
+    });
+
+    /**
+     * =========================================================================
+     * 9. LOCAL STORAGE PERSISTENCE & TEACHER / ADMIN CSV EXPORT
+     * =========================================================================
+     */
+    function getStoredSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissionLocally(record) {
+      const existing = getStoredSubmissions();
+      existing.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    }
+
+    openAdminBtn.addEventListener("click", () => {
+      adminPasscodeInput.value = "";
+      adminAuthError.classList.add("hidden");
+      adminLockCard.classList.remove("hidden");
+      adminDashboard.classList.add("hidden");
+      switchView("admin");
+    });
+
+    closeAdminLockBtn.addEventListener("click", () => {
+      switchView("login");
+    });
+
+    exitAdminBtn.addEventListener("click", () => {
+      switchView("login");
+    });
+
+    adminAuthForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = adminPasscodeInput.value.trim();
+      if (entered === TEACHER_PASSCODE) {
+        adminAuthError.classList.add("hidden");
+        adminLockCard.classList.add("hidden");
+        adminDashboard.classList.remove("hidden");
+        renderAdminTable();
+      } else {
+        adminAuthError.classList.remove("hidden");
+      }
+    });
+
+    function renderAdminTable() {
+      const records = getStoredSubmissions();
+      adminRecordsBody.innerHTML = "";
+
+      if (records.length === 0) {
+        adminRecordsBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-8 text-center text-slate-400 text-sm">
+              No student submissions recorded yet on this browser. Complete an exam to populate results.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      records.forEach((rec, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-mono text-xs text-slate-500">${index + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.studentName}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-600">${rec.examId || "N/A"}</td>
+          <td class="py-3 px-4 font-semibold text-blue-700">${rec.studentClass}</td>
+          <td class="py-3 px-4 font-extrabold text-slate-900">${rec.score} / 100</td>
+          <td class="py-3 px-4 font-semibold text-slate-700">${rec.percentage}%</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800">
+              ${rec.grade || calculateGrade(rec.percentage).grade}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500">${new Date(rec.timestamp).toLocaleString()}</td>
+        `;
+        adminRecordsBody.appendChild(tr);
+      });
+    }
+
+    // Export all submitted scores to .CSV
+    exportCsvBtn.addEventListener("click", () => {
+      const records = getStoredSubmissions();
+      if (records.length === 0) {
+        showToast("No records available to export.");
+        return;
+      }
+
+      const headers = [
+        "Student Full Name",
+        "Admission/Exam ID",
+        "Class",
+        "Score (Out of 100)",
+        "Total Questions",
+        "Percentage (%)",
+        "Grade",
+        "Timestamp"
+      ];
+
+      const csvRows = [headers.join(",")];
+
+      records.forEach((rec) => {
+        const row = [
+          `"${String(rec.studentName).replace(/"/g, '""')}"`,
+          `"${String(rec.examId || "N/A").replace(/"/g, '""')}"`,
+          `"${String(rec.studentClass).replace(/"/g, '""')}"`,
+          rec.score,
+          rec.totalQuestions,
+          rec.percentage,
+          `"${rec.grade || calculateGrade(rec.percentage).grade}"`,
+          `"${new Date(rec.timestamp).toLocaleString()}"`
+        ];
+        csvRows.push(row.join(","));
+      });
+
+      const csvContent = csvRows.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `Victory_Schools_CBT_Results_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("CSV exported successfully!");
+    });
+
+    clearRecordsBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminTable();
+      showToast("Local records cleared.");
+    });
+  </script>
+</body>
+</html>
